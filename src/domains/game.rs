@@ -61,12 +61,14 @@ impl Game {
         println!("Let's start the battle!");
 
         let mut remaining = self.attempts;
+
+        let mut buffer = String::new();
         let stdin = io::stdin();
 
         loop {
             remaining = remaining.map(|count| count - 1);
 
-            let mut buffer = String::new();
+            buffer.clear();
             stdin.read_line(&mut buffer)?;
 
             let guess_number = GuessNumber::try_from_input(&buffer, self.min, self.max)?;
